@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeForge — ATS-Friendly Resume Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">ResumeForge</span>
+    </div>
+    <p class="logo-tagline">ATS-Optimized Resume Builder</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn-preview" onclick="togglePreview()">
+      <span class="btn-icon">◎</span> Preview
+    </button>
+  </div>
+</header>
+
+<div class="app-layout">
+
+  <!-- LEFT PANEL: Editor -->
+  <aside class="editor-panel" id="editorPanel">
+
+    <!-- Section Navigator -->
+    <div class="section-nav">
+      <div class="nav-header">
+        <span class="nav-title">Resume Sections</span>
+        <button class="btn-add-section" onclick="openAddSectionModal()">+ Add Section</button>
+      </div>
+      <div id="sectionNavList" class="nav-list"></div>
+    </div>
+
+    <!-- Section Forms -->
+    <div class="forms-area" id="formsArea"></div>
+
+    <!-- Download Actions -->
+    <div class="download-panel">
+      <div class="download-title">Export Resume</div>
+      <div class="download-buttons">
+        <button class="dl-btn dl-pdf" onclick="downloadPDF()">
+          <span class="dl-icon">⬇</span>
+          <span class="dl-label">PDF</span>
+          <span class="dl-sub">Best for sharing</span>
+        </button>
+        <button class="dl-btn dl-docx" onclick="downloadDOCX()">
+          <span class="dl-icon">⬇</span>
+          <span class="dl-label">DOCX</span>
+          <span class="dl-sub">Word document</span>
+        </button>
+        <button class="dl-btn dl-txt" onclick="downloadTXT()">
+          <span class="dl-icon">⬇</span>
+          <span class="dl-label">TXT</span>
+          <span class="dl-sub">Plain text / ATS</span>
+        </button>
+        <button class="dl-btn dl-json" onclick="downloadJSON()">
+          <span class="dl-icon">⬇</span>
+          <span class="dl-label">JSON</span>
+          <span class="dl-sub">Save & restore</span>
+        </button>
+      </div>
+      <div class="import-row">
+        <button class="btn-import" onclick="document.getElementById('importFile').click()">
+          ↑ Import JSON (restore saved resume)
+        </button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- RIGHT PANEL: Live Preview -->
+  <main class="preview-panel" id="previewPanel">
+    <div class="preview-toolbar">
+      <span class="preview-label">Live Preview</span>
+      <div class="ats-badge">✓ ATS Friendly</div>
+    </div>
+    <div class="resume-preview-wrap">
+      <div class="resume-page" id="resumePreview">
+        <!-- Rendered live by JS -->
+        <div class="empty-state">
+          <div class="empty-icon">◈</div>
+          <p>Fill in your details on the left<br>to see your resume here.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- ADD SECTION MODAL -->
+<div class="modal-overlay" id="addSectionModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">Add a Section</span>
+      <button class="modal-close" onclick="closeAddSectionModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-grid" id="sectionTypeGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
